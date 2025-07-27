@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<!-- NEW: Professional Hero Section -->
+<div class="hero-section">
+    <h1>AI Recommendation System</h1>
+    <p>Your central dashboard for powerful, AI-driven analysis tools. Select a tool below to get started.</p>
+    <!-- Optional: A primary call to action button -->
+    <!-- <a href="#tools" class="hero-cta">Explore Tools</a> -->
+</div>
+
+
+<!-- NEW: Redesigned Tool Cards Grid -->
+<div class="tool-card-grid" id="tools">
+
+    <!-- Card for CV Job Matcher -->
+    <a href="{{ url_for('cv_matcher_page') }}" class="tool-card">
+        <div class="tool-card-icon">📄</div>
+        <h3>CV Job Matcher</h3>
+        <p>
+            Automatically rank job candidates by comparing their resumes against a job description. Fine-tune scoring weights to find the ideal hire.
+        </p>
+        <div class="card-cta">
+            Launch Tool <span class="arrow">→</span>
+        </div>
+    </a>
+
+    <!-- Card for Eyewear Recommender -->
+    <a href="{{ url_for('glasses_recommender_page') }}" class="tool-card">
+        <div class="tool-card-icon">🕶️</div>
+        <h3>Eyewear Recommender</h3>
+        <p>
+            Upload an image of glasses you like, and our visual AI will search the catalog for the most similar styles and provide recommendations.
+        </p>
+        <div class="card-cta">
+            Launch Tool <span class="arrow">→</span>
+        </div>
+    </a>
+
+    <!-- A placeholder card with the same professional styling -->
+    <a href="#" class="tool-card" style="opacity: 0.6; cursor: not-allowed; border-color: transparent;" onclick="return false;">
+        <div class="tool-card-icon">⚙️</div>
+        <h3>Future Analytics Tool</h3>
+        <p>
+            An exciting new feature for market analysis is currently in development and will be available here soon.
+        </p>
+        <div class="card-cta" style="color: var(--text-secondary);">
+            Coming Soon...
+        </div>
+    </a>
+
+</div>
+
+{% endblock %}

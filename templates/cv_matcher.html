@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}CV Job Matcher{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h2>CV Job Matcher</h2>
+    <p>Efficiently rank candidates by matching their resumes against a job description. Upload CVs, paste the job role, and fine-tune the scoring model to find the perfect fit.</p>
+</div>
+
+<div class="form-card">
+    <form method="POST" enctype="multipart/form-data">
+        
+        <h3 class="section-title">Step 1: Provide Inputs</h3>
+        <div class="form-group">
+            <label for="cv_files">Upload Resumes (.txt)</label>
+            <input type="file" id="cv_files" name="cv_files" multiple required>
+        </div>
+        <div class="form-group">
+            <label for="jd_text">Paste Job Description</label>
+            <textarea id="jd_text" name="jd_text" placeholder="Paste the full job description here..." required>{{ jd_text or '' }}</textarea>
+        </div>
+
+        <h3 class="section-title">Step 2: Configure Analysis</h3>
+        <div class="form-group">
+            <label for="rank_to">Show Top Candidates</label>
+            <select id="rank_to" name="rank_to">
+                <option value="5" {% if rank_to == 5 %}selected{% endif %}>Top 5</option>
+                <option value="10" {% if rank_to == 10 %}selected{% endif %}>Top 10</option>
+                <option value="25" {% if rank_to == 25 %}selected{% endif %}>Top 25</option>
+                <option value="9999" {% if rank_to == 50 %}selected{% endif %}>Top 50 </option> 
+                <option value="9999" {% if rank_to == 50 %}selected{% endif %}>Top 50 </option>
+            </select>
+        </div>
+        <div class="slider-group">
+            <div class="label-line"><label for="w_must_have">Must-Have Skills Weight</label><span>{{ (weights.must_have * 100)|round|int }}%</span></div>
+            <input type="range" id="w_must_have" name="w_must_have" min="0" max="1" step="0.05" value="{{ weights.must_have or 0.45 }}">
+        </div>
+        <div class="slider-group">
+            <div class="label-line"><label for="w_nice_to_have">Nice-to-Have Skills Weight</label><span>{{ (weights.nice_to_have * 100)|round|int }}%</span></div>
+            <input type="range" id="w_nice_to_have" name="w_nice_to_have" min="0" max="1" step="0.05" value="{{ weights.nice_to_have or 0.15 }}">
+        </div>
+        <div class="slider-group">
+            <div class="label-line"><label for="w_embedding">Semantic Fit Weight</label><span>{{ (weights.embedding * 100)|round|int }}%</span></div>
+            <input type="range" id="w_embedding" name="w_embedding" min="0" max="1" step="0.05" value="{{ weights.embedding or 0.20 }}">
+        </div>
+        <div class="slider-group">
+            <div class="label-line"><label for="w_standards">CV Quality Weight</label><span>{{ (weights.standards * 100)|round|int }}%</span></div>
+            <input type="range" id="w_standards" name="w_standards" min="0" max="1" step="0.05" value="{{ weights.standards or 0.20 }}">
+        </div>
+        
+        <input type="submit" value="🚀 Rank Candidates">
+    </form>
+</div>
+
+<!-- THIS IS THE CORRECTED AND COMPLETE RESULTS SECTION -->
+{% if results is not none %}
+<div class="results-section">
+    <div class="page-header" style="margin-bottom: 2.5rem;">
+        <h2>🏆 Analysis Results</h2>
+    </div>
+
+    {% if results %}
+        {% for cv in results %}
+        <div class="result-card">
+            <div class="result-card-header">
+                <h3>Rank #{{ loop.index }}: {{ cv.filename }}</h3>
+                <div class="score">{{ "%.0f"|format(cv.standardized_score) }}</div>
+            </div>
+            <div class="result-card-stats">
+                <p><strong>Seniority:</strong> {{ cv.seniority_level }}</p>
+                <p><strong>Semantic Fit:</strong> {{ "%.1f"|format(cv.semantic_score * 100) }}%</p>
+                <p><strong>CV Quality:</strong> {{ "%.1f"|format(cv.standards_score * 100) }}%</p>
+            </div>
+            <div class="progress-group">
+                <div class="label-line">
+                    <label>Must-Have Skills Match:</label>
+                    <span>{{ "%.0f"|format(cv.must_have_score * 100) }}%</span>
+                </div>
+                <progress value="{{ cv.must_have_score }}" max="1"></progress>
+            </div>
+            <div class="progress-group">
+                <div class="label-line">
+                    <label>Nice-to-Have Skills Match:</label>
+                    <span>{{ "%.0f"|format(cv.nice_to_have_score * 100) }}%</span>
+                </div>
+                <progress value="{{ cv.nice_to_have_score }}" max="1"></progress>
+            </div>
+            <div class="skills-list">
+                <p><strong>Found Skills:</strong> {{ cv.found_skills|join(', ') if cv.found_skills else 'None' }}</p>
+                <p class="missing"><strong>Missing Must-Haves:</strong> {{ cv.missing_skills|join(', ') if cv.missing_skills else 'None' }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p style="text-align: center; font-size: 1.2rem; color: var(--text-secondary);">No results to display. Please run an analysis.</p>
+    {% endif %}
+</div>
+{% endif %}
+
+{% endblock %}

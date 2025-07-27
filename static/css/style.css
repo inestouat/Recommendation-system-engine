@@ -1,0 +1,263 @@
+/* === AI SUITE PRO - FOCUSED GRANDEUR REDESIGN === */
+
+/* --- 1. DESIGN SYSTEM: ROOT VARIABLES & GLOBAL RESET --- */
+:root {
+    --font-primary: 'Poppins', sans-serif;
+    /* NEW: Removed sidebar variables, added header variables */
+    --header-bg: #ffffff;
+    --content-bg: #f9fafb;
+    --card-bg: #ffffff;
+    --text-primary: #1f2937;
+    --text-secondary: #6b7280;
+    --accent-primary: #4f46e5;
+    --accent-primary-hover: #4338ca;
+    --accent-gradient: linear-gradient(to right, #4f46e5, #6d28d9);
+    --border-color: #e5e7eb;
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.07);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --radius-lg: 0.75rem;
+    --transition: all 0.2s ease-in-out;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 17px; /* NEW: Increasing base font size makes all 'rem' units bigger globally */ }
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--content-bg);
+    color: var(--text-primary);
+    line-height: 1.7; /* Increased for better readability */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- 2. NEW LAYOUT: SINGLE-COLUMN HEADER & MAIN --- */
+.main-header {
+    background-color: var(--header-bg);
+    padding: 1rem 2rem;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.header-logo a {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 1.5rem; /* BIGGER */
+    font-weight: 700;
+}
+.header-nav a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.05rem; /* BIGGER */
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-lg);
+    transition: var(--transition);
+}
+.header-nav a:hover {
+    color: var(--text-primary);
+    background-color: #f3f4f6;
+}
+.header-nav a.active {
+    color: var(--accent-primary);
+    font-weight: 600;
+}
+.main-content-wrapper {
+    max-width: 960px; /* Centered, focused content width */
+    margin: 0 auto;
+    padding: 4rem 2rem; /* Generous vertical padding */
+}
+
+/* --- 3. MACRO TYPOGRAPHY & PAGE STRUCTURE --- */
+.page-header { margin-bottom: 3.5rem; text-align: center; }
+.page-header h2 {
+    font-size: 3.75rem; /* DRAMATICALLY BIGGER */
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+}
+.page-header p {
+    font-size: 1.25rem; /* BIGGER */
+    color: var(--text-secondary);
+    max-width: 65ch;
+    margin: 0 auto;
+}
+.section-title {
+    font-size: 1.75rem; /* BIGGER */
+    font-weight: 600;
+    margin: 3.5rem 0 1.5rem 0; /* More vertical space */
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--border-color);
+}
+
+/* --- 4. FORM & INPUT STYLING --- */
+.form-card {
+    background: var(--card-bg);
+    padding: 3.5rem; /* More padding */
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    margin-bottom: 4rem;
+}
+/* REMOVED .form-grid styles */
+.form-group, .slider-group { margin-bottom: 2.5rem; }
+.form-group label, .slider-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    font-size: 1.1rem; /* BIGGER */
+}
+input[type="file"], textarea, select {
+    width: 100%;
+    font-size: 1.1rem; /* BIGGER */
+    padding: 1.1rem; /* BIGGER */
+    font-family: var(--font-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+}
+/* ... other input styles remain similar ... */
+input[type="submit"] {
+    display: block; /* Important for centering with margin */
+    max-width: 350px; /* NEW: Not full width */
+    width: 100%;
+    margin: 3rem auto 0; /* NEW: Center the button */
+    padding: 1.1rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: white;
+    background: var(--accent-gradient);
+    border: none;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: var(--transition);
+}
+input[type="submit"]:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+
+/* --- 5. RESULTS & OTHER CARDS (with minor adjustments) --- */
+/* The rest of the CSS for results cards, etc., is largely compatible and just needs the layout changes */
+.results-section { margin-top: 4rem; }
+.result-card { background: var(--card-bg); padding: 2.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-md); margin-bottom: 2rem; }
+.result-card-header h3 { font-size: 1.75rem; } /* BIGGER */
+.result-card-header .score { font-size: 2.5rem; } /* BIGGER */
+
+.home-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2.5rem; margin-top: 4rem; }
+.tool-card h3 { font-size: 1.75rem; } /* BIGGER */
+.tool-card p { font-size: 1.05rem; line-height: 1.6; } /* BIGGER */
+
+/* --- 8. NEW HERO SECTION STYLING --- */
+.hero-section {
+    text-align: center;
+    padding: 6rem 1rem; /* Generous vertical padding for impact */
+    margin-bottom: 4rem;
+    border-radius: var(--radius-lg);
+    background-color: #f3f4f6; /* Fallback color */
+    /* A subtle, professional gradient background */
+    background-image: radial-gradient(circle at top left, rgba(79, 70, 229, 0.05), transparent 30%),
+                      radial-gradient(circle at bottom right, rgba(109, 40, 217, 0.05), transparent 30%);
+}
+
+.hero-section h1 {
+    font-size: 4.5rem; /* Even bigger for the main title */
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+}
+.hero-section p {
+    font-size: 1.3rem; /* Bigger subtitle */
+    color: var(--text-secondary);
+    max-width: 60ch;
+    margin: 0 auto 2.5rem auto; /* Center the paragraph */
+}
+
+.hero-section .hero-cta {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: white;
+    background: var(--accent-gradient);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.hero-section .hero-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+
+/* --- 9. UPGRADED TOOL CARD STYLING --- */
+.tool-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2.5rem;
+}
+
+.tool-card {
+    /* The <a> tag is now the card */
+    display: flex;
+    flex-direction: column;
+    text-decoration: none; /* REMOVES THE UNDERLINE */
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    transition: var(--transition);
+    box-shadow: var(--shadow-md);
+}
+
+.tool-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--accent-primary);
+}
+
+.tool-card-icon {
+    font-size: 2.5rem;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    width: min-content;
+}
+
+.tool-card h3 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--text-primary); /* Ensures text color is not the default link blue */
+}
+
+.tool-card p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    flex-grow: 1; /* Pushes the 'Learn More' to the bottom */
+}
+
+.tool-card .card-cta {
+    font-weight: 600;
+    color: var(--accent-primary);
+    margin-top: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.tool-card .card-cta .arrow {
+    transition: transform 0.2s ease-in-out;
+}
+
+.tool-card:hover .card-cta .arrow {
+    transform: translateX(5px);
+}
+
+/* ... other styles from previous version ... */

@@ -1,0 +1,16 @@
+# Python
+reco_engine/
+__pycache__/
+*.pyc
+
+# Environment
+.env
+
+# Temporary files
+static/uploads/
+chroma_db_*/
+*.log
+
+# IDE files
+.idea/
+.vscode/

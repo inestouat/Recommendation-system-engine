@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AI Recommender{% endblock %} - Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- NEW: Header replaces the old sidebar -->
+    <header class="main-header">
+        <div class="header-logo">
+            <a href="{{ url_for('index') }}">✨ Generic recommendation system </a>
+        </div>
+        <nav class="header-nav">
+            <a href="{{ url_for('index') }}" class="{% if request.path == url_for('index') %}active{% endif %}">Home</a>
+            <a href="{{ url_for('cv_matcher_page') }}" class="{% if 'cv' in request.path %}active{% endif %}">CV Matcher</a>
+            <a href="{{ url_for('glasses_recommender_page') }}" class="{% if 'eyewear' in request.path %}active{% endif %}">Eyewear Recommender</a>
+        </nav>
+    </header>
+
+    <!-- NEW: Main content wrapper for centered layout -->
+    <main class="main-content-wrapper">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-container">
+                {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+    
+    <!-- Optional: A simple footer can go here -->
+
+</body>
+</html
